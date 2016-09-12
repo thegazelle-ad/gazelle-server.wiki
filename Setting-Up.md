@@ -36,6 +36,37 @@ Make sure to keep watching the build window, in case there is
 a syntax error or something else preventing builds. Your code will not
 recompile if there are build errors
 
+# Connect to Ghost and Database
+To get Ghost and the database up and running on your server first clone [this repo](https://github.com/thegazelle-ad/database-and-ghost-blog-server) to your computer and follow the readme to get it set up.
+
+When this is done copy database.config.example.js and ghost.config.example.js to their non example counterparts, you would do this as follows in bash:
+
+```
+cp database.config.example.js database.config.js
+cp ghost.config.example.js ghost.config.js
+```
+
+It is important that you name them exactly as specified above.
+
+Now change the config as necessary. The most important is the host and port of your Ghost blog (you can see where it is running in the ghost config.js file in the database-and-ghost repo), and the password and database name of the database being used in database.config.js. In special situations other things might be relevant as well.
+
+When this is done run
+
+`node getGhostConfig.js`
+
+which will fetch the user and password from the database for the Ghost API for you and put it in the ghost.config.js file.
+
+Your repo should now be connected successfully to your local database and Ghost blog.
+
+# Run Ghost Blog
+
+Remember to run your Ghost blog before running the server so you can access the article data by running:
+```
+nvm use 4.2
+npm start --production
+```
+in the database-and-ghost repository.
+
 # Run server
 
 You need to re-run the server to isomorphically serve the latest
