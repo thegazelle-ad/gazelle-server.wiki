@@ -39,11 +39,11 @@ recompile if there are build errors
 # Connect to Ghost and Database
 To get Ghost and the database up and running on your server first clone [this repo](https://github.com/thegazelle-ad/database-and-ghost-blog-server) to your computer and follow the readme to get it set up.
 
-When this is done copy database.config.example.js and ghost.config.example.js to their non example counterparts, you would do this as follows in bash:
+When this is done copy database.config.example.js and ghost.config.example.js (They are both in the config folder) to their non example counterparts, you would do this as follows in bash:
 
 ```
-cp database.config.example.js database.config.js
-cp ghost.config.example.js ghost.config.js
+cp config/database.config.example.js config/database.config.js
+cp config/ghost.config.example.js config/ghost.config.js
 ```
 
 It is important that you name them exactly as specified above.
@@ -52,7 +52,7 @@ Now change the config as necessary. The most important is the host and port of y
 
 When this is done run
 
-`node getGhostConfig.js`
+`./scripts/getGhostConfig.sh`
 
 which will fetch the user and password from the database for the Ghost API for you and put it in the ghost.config.js file.
 
@@ -82,6 +82,41 @@ node build/server.js
 Make sure you turn off browser caching. There's an option in Chrome
 dev tools to do this.
 
+# Backing up database
+
+To backup the database, a script has been written that will automatically dump the database and upload it to the "Timestamped Ghost Dumps" folder in the [Gazelle Engineering Google Drive](https://drive.google.com/drive/u/1/folders/0B5ceCeOuBd1tVWNSX2k2RVUtOFk). To set it up, first copy the example script to it's new file. Again names are important when copying.
+
+`cp scripts/backupDatabase.example.sh scripts/backupDatabase.sh`
+
+Now type
+
+`which node`
+
+in your terminal, copy the output, and as written at the top of the backupDatabase.sh script fill it in as the nodePath variable. We do this for using Cron to regularly update it, and Cron can't access environment variables (like just writing the command node, it needs a path, and since you might be using nvm, might be using some other way of installing node, that path can be very different from computer to computer).
+Also fill in the name of the database you want to dump from in the databaseName variable.
+
+Now run
+
+`./scripts/getGoogleOAuthApiToken.sh`
+
+and follow the instructions to get and store an OAuth token on your computer. It will be stored in ~/.credentials. You should now be ready to backup the database. First check that it runs correctly by running
+
+`./scripts/backupDatabase.sh`
+
+(if you want logs uncomment the print statements in the backupDatabase.sh and scripts/helperFiles/uploadDatabaseDump.js files) and if everything works you should now be able to setup Cron to regularly update the database automatically.
+
+To setup Cron run
+
+`crontab -e`
+
+and open it in your favourite editor.
+Below all the comments you can now add in the line
+
+`0 2 * * Thu /path/to/gazelle-front-end/scripts/backupDatabase.sh`
+
+And Cron should be setup to update your database every Thursday morning at 2 AM. Remember to check it actually does this. You can also test it by temporarily setting the time fields to `* * * * *` to have it backup once a minute for temporary testing.
+And remember to change the `/path/to` to your actual path to the repository.
+
 # Isomorphism
 
 This is served isomorphically. That means the initial render is
@@ -93,12 +128,4 @@ more about what isomorphism is, here's an article that might help:
 
 # Note on linters
 
-To make sure your linter uses the plugins here, either change the lint command
-to run from ./node_modules/.bin/eslint or install all the eslint modules
-using npm globally. Like:
-
-```
-sudo npm install -g eslint
-sudo npm install -g eslint-import-resolver-webpack
-... etc (look inside node_modules to see relevant ones)
-```
+Linting is included in webpack, so when building your code while developing check the linting errors to make sure you're following the recommended coding style
