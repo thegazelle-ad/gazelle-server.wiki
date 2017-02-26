@@ -58,6 +58,14 @@ which will fetch the user and password from the database for the Ghost API for y
 
 Your repo should now be connected successfully to your local database and Ghost blog.
 
+# Connect to Amazon S3
+
+Very similarly you need to setup a config file. Start off by running
+
+`cp config/s3.config.example.js config/s3.config.js`
+
+if you are simply running for development this is all you'll need to do as the code won't actually request the S3 server without being in beta or production mode. If you are setting up for production though you will need to generate a new (if you don't have an old one saved) pair of access keys which you do by going to your Amazon AWS account > My Security Credentials > Access Keys (Access Key ID and Secret Access Key) > Generate new key. And then you simply fill out the config file as is clearly outlined by the object.
+
 # Run Ghost Blog
 
 Remember to run your Ghost blog before running the server so you can access the article data by running:
