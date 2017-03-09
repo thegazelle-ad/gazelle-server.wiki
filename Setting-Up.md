@@ -24,10 +24,16 @@ Or in watch mode (for active development)
 ./node_modules/.bin/webpack -w
 ```
 
-Or a production build, (in case you want to deploy)
+Or a beta build, (in case you want to deploy beta)
 
 ```
-npm run build # runs ./node_modules/.bin/webpack -p --config ./webpack.production.config.js
+npm run build-beta # runs ./node_modules/.bin/webpack -p --config ./webpack.beta.config.js
+```
+
+Or a production build, (in case you want to deploy production)
+
+```
+npm run build-production # runs ./node_modules/.bin/webpack -p --config ./webpack.production.config.js
 ```
 
 You will find the results in the ./build/ folder (not pushed to git)
