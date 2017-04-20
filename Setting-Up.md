@@ -98,6 +98,8 @@ dev tools to do this.
 
 # Backing up database
 
+(This is only needed for production)
+
 To backup the database, a script has been written that will automatically dump the database and upload it to the "Timestamped Ghost Dumps" folder in the [Gazelle Engineering Google Drive](https://drive.google.com/drive/u/1/folders/0B5ceCeOuBd1tVWNSX2k2RVUtOFk). To set it up, first copy the example script to it's new file. Again names are important when copying.
 
 `cp scripts/backupDatabase.example.sh scripts/backupDatabase.sh`
