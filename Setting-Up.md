@@ -2,7 +2,7 @@
 
 Make sure you have NodeJS and npm installed
 
-[https://nodejs.org/en/download/package-manager/](Install nodejs and npm)
+[https://github.com/creationix/nvm](Install nodejs and npm via nvm)
 
 Then install dependencies locally
 
