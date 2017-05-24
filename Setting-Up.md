@@ -113,7 +113,7 @@ Also fill in the name of the database you want to dump from in the databaseName 
 
 Now run
 
-`./scripts/getGoogleOAuthApiToken.sh`
+`./scripts/getGoogleApiOAuthToken.sh`
 
 and follow the instructions to get and store an OAuth token on your computer. It will be stored in ~/.credentials. You should now be ready to backup the database. First check that it runs correctly by running
 
