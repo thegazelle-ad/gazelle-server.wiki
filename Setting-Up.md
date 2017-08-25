@@ -26,7 +26,7 @@ Now change the config as necessary. The most important is the host and port of y
 
 When this is done run
 
-`./scripts/getGhostConfig.sh`
+`./scripts/get-ghost-config.sh`
 
 which will fetch the user and password from the database for the Ghost API for you and put it in the ghost.config.js file.
 
