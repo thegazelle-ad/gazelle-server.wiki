@@ -1,5 +1,5 @@
 ## API
-This guide is not meant to explain the API of either `jest` nor `nightmare`, but rather the specifics about how we use them in the context of our E2E tests. If you see functions that confuse you in the code, or you want to look up features that could be useful for further development of tests you can check out the [`nightmare` api](https://github.com/segmentio/nightmare#api) or the [`jest` docs](http://facebook.github.io/jest/docs/en/getting-started.html).
+This guide is not meant to explain the API of either `jest` nor `nightmare`, but rather the specifics about how we use them in the context of our E2E tests. If you see functions that confuse you in the code, or you want to look up features that could be useful for further development of tests you can check out the [`nightmare` api](https://github.com/segmentio/nightmare#api) or the [`jest` docs](http://facebook.github.io/jest/docs/en/getting-started.html). Another good resource is also the W3's page on [CSS selectors](https://www.w3schools.com/cssref/css_selectors.asp).
 
 ## Running E2E tests locally
 The E2E tests are written to be run in our CI environment, so you need to do a bit more than what we do in the [Setting Up](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up) guide in order to run the E2E tests locally.
