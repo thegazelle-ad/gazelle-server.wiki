@@ -63,6 +63,8 @@ Remember not to be afraid to add new HTML ids or classes to elements in order to
 
 [This Chrome extension](https://github.com/segmentio/daydream) could also possibly be helpful to you, the selectors it generates aren't very pretty though, so it's not necessarily great (it also still missed some of the quirks like the `.mouseup` quirk mentioned below), but if you find it helpful in your process feel free to use it.
 
+And this is hopefully obvious, but if you don't already, use browser dev tools! (Chrome dev tools are great but Firefox's also got improved a lot recently I heard).
+
 ## Quirks
 This section is here to just explain a few of the quirks you might see in the codebase. Especially a lot come from MaterialUI which is a fantastic package, but it also comes with some downsides since their implementation isn't very straight forward, which means you might see some weird `nightmare` code (that is hopefully commented well), and encounter some weird edge cases you'll have to handle when selecting or interacting with the website programmatically with `nightmare`. Examples include that on some buttons you need to use `.mouseup` instead of `.click` because of something related to the fact that MaterialUI uses `react-touchtap-events` (which should go away in 1.0 though which is soon to be released and we'll probably upgrade to then). Another example is that tabs don't actually get removed from the DOM tree when not visible, but instead simply get changed to `height: 0px` instead, which is the reason for the `isVisible` function (as opposed to the normal pattern of `wait(selector)`). Finally MaterialUI just has a lot of nested elements, and it can take a bit of "hacky" code to access the right elements at times.
 
