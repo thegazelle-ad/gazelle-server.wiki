@@ -23,7 +23,7 @@ forever start build/server.js
 
 You can now run the E2E tests via the `test:e2e` script, albeit with one last quirk, since we don't want to expose our password in the source and therefore to the public through Github, we expose it as a private environment variable set in the CircleCI environment, so in order to run the tests correctly you actually have to run
 ```
-CIRCLECI_ADMIN_GAZELLE=password npm run test:e2e
+CIRCLECI_ADMIN_PASSWORD=password npm run test:e2e
 ```
 
 Where the real password is of course not `password`, you can either hash your own password and change the hash in the source for dev purposes or ask the lead developers if you can have the password (which they will give at their discretion).
@@ -31,12 +31,12 @@ Where the real password is of course not `password`, you can either hash your ow
 ## Debugging
 There are a few debugging tricks that are useful to know when writing these automated browser scripts. The first one is running the tests with the `nightmare` debug flag `nightmare*`:
 ```
-CIRCLECI_ADMIN_GAZELLE=password DEBUG=nightmare* npm run test:e2e
+CIRCLECI_ADMIN_PASSWORD=password DEBUG=nightmare* npm run test:e2e
 ```
 
 The second one is using our own `ELECTRON_SHOW_DISPLAY` environment variable which will change the shared config all our `nightmare` instances use. This will make the browser window actually show so you can see your tests running which can be very useful to see where it is the website stops reacting as you expect:
 ```
-CIRCLECI_ADMIN_GAZELLE=password ELECTRON_SHOW_DISPLAY=1 npm run test:e2e
+CIRCLECI_ADMIN_PASSWORD=password ELECTRON_SHOW_DISPLAY=1 npm run test:e2e
 ```
 
 You can of course also run both of these at the same time. 
@@ -52,7 +52,7 @@ it.only('test something', () => expect(something).toBe(somethingElse))
 
 This only takes effect within a single file though so you want to be sure you're only running the file where the test you're debugging resides. In vim's command line while in the relevant test file this would look like
 ```
-:!CIRCLECI_ADMIN_GAZELLE=password npx jest %
+:!CIRCLECI_ADMIN_PASSWORD=password npx jest %
 ```
 > NOTE: npx is a new addition in `npm` v5.0 which automatically checks the current package's binaries so you use the same version as the current project if you have a global version installed, and if you don't have a global version installed you don't need to specify the path to the binary folder. If you're not using `npm` v5+ and for whatever reason don't want to upgrade you can substitute `npx jest` with `./node_modules/.bin/jest`
 
