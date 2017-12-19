@@ -11,7 +11,7 @@ npm i -g forever
 
 you should then build our source using the `build-emulate-ci` script instead of a normal build
 ```
-npm run build-emulate-ci
+npm run build:emulate-ci
 ```
 > NOTE: This will take longer than a normal dev build as it's actually the production build with a few environment variables added. It is also not worth putting this into watch mode, but most of the time you shouldn't be needing to recompile this very often as you will mainly be editing the tests and we don't compile them
 
@@ -54,7 +54,6 @@ This only takes effect within a single file though so you want to be sure you're
 ```
 :!CIRCLECI_ADMIN_PASSWORD=password npx jest %
 ```
-> NOTE: npx is a new addition in `npm` v5.0 which automatically checks the current package's binaries so you use the same version as the current project if you have a global version installed, and if you don't have a global version installed you don't need to specify the path to the binary folder. If you're not using `npm` v5+ and for whatever reason don't want to upgrade you can substitute `npx jest` with `./node_modules/.bin/jest`
 
 To run it from bash you would just remove the first two characters `:!` and substitute `%` with the path to the file your relevant test is in.
 
