@@ -4,6 +4,8 @@ Make sure you have NodeJS and npm installed
 
 [Install nodejs and npm via nvm](https://github.com/creationix/nvm)
 
+For this, the main, repo we use node v9.3.0 and npm 5.6.0 (it's important not to use npm 5.5.x which may come as the default with node v9.3.0 as npm 5.5.x has a bug that breaks on node 9.3.0). Use any other versions at your own peril.
+
 Then install dependencies locally
 
 ```
@@ -45,28 +47,28 @@ if you are simply running for development this is all you'll need to do as the c
 For single build
 
 ```
-./node_modules/.bin/webpack
+npm run build
 ```
 
 Or in watch mode (for active development)
 
 ```
-./node_modules/.bin/webpack -w
+npm run build:watch # or npm run build -- -w
 ```
 
 Or a beta build, (in case you want to deploy beta)
 
 ```
-npm run build-beta # runs ./node_modules/.bin/webpack -p --config ./webpack.beta.config.js
+npm run build:staging
 ```
 
 Or a production build, (in case you want to deploy production)
 
 ```
-npm run build-production # runs ./node_modules/.bin/webpack -p --config ./webpack.production.config.js
+npm run build:production
 ```
 
-You will find the results in the ./build/ folder (not pushed to git)
+You will find the results in the `./build/` and `./static/build/` folders (not pushed to git)
 
 Make sure to keep watching the build window, in case there is
 a syntax error or something else preventing builds. Your code will not
@@ -85,15 +87,15 @@ in the database-and-ghost repository.
 
 You need to re-run the server to isomorphically serve the latest
 version. However, if you are just changing frontend, you can choose
-to not restart the server on change, and the frontend code will still
+to not restart the server on change, and just refresh the page, and the frontend code will still
 be up to date time. The isomorphism will be broken, but it's not
 important for development.
 
 ```
-node build/server.js
+npm start # or node build/server.js
 ```
 
-Make sure you turn off browser caching. There's an option in Chrome
+If you are not restarting the server you may have to disable caching for refresh to work. There's an option in Chrome
 dev tools to do this.
 
 # Backing up database
