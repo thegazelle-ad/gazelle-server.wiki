@@ -19,3 +19,17 @@ git config --global core.editor vim
 ```
 
 Then setup SSH on the server by first adding an ssh key as [described here](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/), and then [add the key] to the Github account of `gazelle-deployment-bot`.
+
+# Install necessary programs
+First [install nvm](https://github.com/creationix/nvm) and install the needed versions of node and npm (order is important as we want forever and npm v5.6.0 paired with node v9.3.0)
+
+```
+nvm install 9.3.0
+npm install -g npm@5.6.0
+npm install -g forever
+nvm install 4.2
+```
+
+# Install the server
+You just follow [the wiki page for setting up the server](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up), and remember to do the parts only needed for production as well
+
