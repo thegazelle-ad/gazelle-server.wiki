@@ -72,7 +72,7 @@ hardstatus string '%{= kG}[ %{G}%H %{g}][%= %{= kw}%?%-Lw%?%{r}(%{W}%n*%f%t%?(%u
 vbell off
 ```
 
-Note that if you use the above `.screenrc` the escape key will be `f` instead of `a`.
+Note that if you use the above `.screenrc` the escape key will be `CTRL + f` instead of `CTRL + a`.
 
 Now in the first window start Ghost:
 
