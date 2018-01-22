@@ -38,6 +38,15 @@ sudo apt install python-pip
 sudo apt install pip3
 ```
 
+# Reconfigure timezone
+We run the server on UAE time, the easiest way to reconfigure the timezone is running
+
+```
+sudo dpkg-reconfigure tzdata
+```
+
+Which will take you through an interactive guide so you can set the timezone to `Asia/Dubai` (or Abu Dhabi, but I only found Dubai)
+
 # Install the server
 You just follow [the wiki page for setting up the server](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up), and remember to do the parts only needed for production as well. Remember to install the `stable` branch for production and `master` for staging. We normally name the main server directory `server` and the ghost + database one `ghost`.
 
