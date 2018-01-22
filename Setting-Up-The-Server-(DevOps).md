@@ -41,3 +41,51 @@ sudo apt install pip3
 # Install the server
 You just follow [the wiki page for setting up the server](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up), and remember to do the parts only needed for production as well. Remember to install the `stable` branch for production and `master` for staging. We normally name the main server directory `server` and the ghost + database one `ghost`.
 
+# Run everything
+First remember to clone the [deployment-resources repo](https://github.com/thegazelle-ad/deployment-resources).
+
+Now we first append
+
+```
+# Replace ENVIRONMENT with "staging" if it's the staging server or "production" for the production server
+export GAZELLE_ENV=ENVIRONMENT
+```
+
+to the `.bashrc` file of the server. This will tell Caddy and other scripts in `deployment-resources` how to run.
+
+First we start the main server:
+
+```
+cd ~/server
+forever start --uid "server" build/server.js
+```
+
+Now startup a GNU Screen session (you can find a cheat sheet [here](http://neophob.com/2007/04/gnu-screen-cheat-sheet/), and several tutorials online). We usually use the following `.screenrc` which you are welcome to setup
+
+```
+startup_message off
+term screen-256color
+hardstatus off
+escape ^Ff
+hardstatus alwayslastline
+hardstatus string '%{= kG}[ %{G}%H %{g}][%= %{= kw}%?%-Lw%?%{r}(%{W}%n*%f%t%?(%u)%?%{r})%{w}%?%+Lw%?%?%= %{g}][%{B} %m-%d %{W} %c %{g}]'
+vbell off
+```
+
+Note that if you use the above `.screenrc` the escape key will be `f` instead of `a`.
+
+Now in the first window start Ghost:
+
+```
+cd ~/ghost
+nvm use 4.2
+npm start --production
+```
+
+Then open another window in the same screen session and start caddy
+
+```
+cd ~/deployment-resources
+./scripts/run_caddy.sh
+```
+
