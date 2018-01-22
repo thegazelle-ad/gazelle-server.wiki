@@ -41,6 +41,8 @@ sudo apt install pip3
 # Install the server
 You just follow [the wiki page for setting up the server](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up), and remember to do the parts only needed for production as well. Remember to install the `stable` branch for production and `master` for staging. We normally name the main server directory `server` and the ghost + database one `ghost`.
 
+> NOTE: Remember to set the config of the Ghost blog so that the port is 8003 (or to match the Caddy config whatever that is at the moment)
+
 # Run everything
 First remember to clone the [deployment-resources repo](https://github.com/thegazelle-ad/deployment-resources).
 
