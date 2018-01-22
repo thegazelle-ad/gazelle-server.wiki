@@ -60,7 +60,7 @@ cd ~/server
 forever start --uid "server" build/server.js
 ```
 
-Now startup a GNU Screen session (you can find a cheat sheet [here](http://neophob.com/2007/04/gnu-screen-cheat-sheet/), and several tutorials online). We usually use the following `.screenrc` which you are welcome to setup
+Now startup a GNU Screen session (you can find a cheat sheet [here](http://neophob.com/2007/04/gnu-screen-cheat-sheet/), and several tutorials online). We recommend naming the session by for example running `screen -S main`. We also usually use the following `.screenrc` which you are welcome to setup
 
 ```
 startup_message off
