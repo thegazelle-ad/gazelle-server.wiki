@@ -89,3 +89,5 @@ cd ~/deployment-resources
 ./scripts/run_caddy.sh
 ```
 
+# Update DNS
+We use Cloudflare as our DNS provider. The lead engineers should have access to the login for it. Simply go here and update the IPs so they match the correct IPs for the production/staging server.
