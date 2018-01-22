@@ -82,12 +82,14 @@ nvm use 4.2
 npm start --production
 ```
 
-Then open another window in the same screen session and start caddy
+Then open another window in the same screen session (`CTRL + f, c`) and start caddy
 
 ```
 cd ~/deployment-resources
 ./scripts/run_caddy.sh
 ```
+
+And then you can detach from the screen session (`CTRL + f, d`), to ever reattach to it (if you named it main) simply execute `screen -r main`.
 
 # Update DNS
 We use Cloudflare as our DNS provider. The lead engineers should have access to the login for it. Simply go here and update the IPs so they match the correct IPs for the production/staging server.
