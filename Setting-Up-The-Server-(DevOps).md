@@ -171,3 +171,11 @@ And remember to change the `/path/to/server` to your actual path to the reposito
 
 # Setup slack deployment bot
 All you should have to do is clone [this repo](https://github.com/thegazelle-ad/slack-deployment-bot) into the home directory of your server. Note that some scripts in the `deployment-resources` repo depend on the slack bot to be located at `$HOME/slack-deployment-bot/`.
+
+# Connect to the CI
+In order to let CircleCI know the IP/user etc. of your servers we need to set some environment variables. These are described as follows:
+
+- `GAZELLE_SERVER_STAGING_USER`: The user we created for the staging Ubuntu server
+- `GAZELLE_SERVER_STAGING_IP`: The IP for the staging Ubuntu server
+- `GAZELLE_SERVER_PRODUCTION_USER`: The user we created for the production Ubuntu server
+- `GAZELLE_SERVER_PRODUCTION_IP`: The IP for the production Ubuntu server
