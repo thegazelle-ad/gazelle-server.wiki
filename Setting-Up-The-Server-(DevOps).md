@@ -145,7 +145,7 @@ Now type
 `which node`
 
 in your terminal, copy the output, and as written at the top of the backupDatabase.sh script fill it in as the nodePath variable. We do this for using Cron to regularly update it, and Cron can't access environment variables and therefore not the `$PATH` variable either (and since you might be using nvm, might be using some other way of installing node, that path can be very different from computer to computer).
-Also fill in the name of the database you want to dump from in the databaseName variable.
+Also fill in the name of the database you want to dump from in the databaseName variable, and the login credentials for MariaDB.
 
 Now run
 
