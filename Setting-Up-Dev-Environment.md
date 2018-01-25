@@ -34,13 +34,11 @@ which will fetch the user and password from the database for the Ghost API for y
 
 Your repo should now be connected successfully to your local database and Ghost blog.
 
-# Connect to Amazon S3
+# Amazon S3
 
-Very similarly you need to setup a config file. Start off by running
+For development purposes all you need for Amazon S3 is a dummy config file as while in dev mode the server doesn't actually try connecting to Amazon's servers
 
 `cp config/s3.config.example.js config/s3.config.js`
-
-if you are simply running for development this is all you'll need to do as the code won't actually request the S3 server without being in beta or production mode. If you are setting up for production though you will need to generate a new (if you don't have an old one saved) pair of access keys which you do by going to your Amazon AWS account > My Security Credentials > Access Keys (Access Key ID and Secret Access Key) > Generate new key. And then you simply fill out the config file as is clearly outlined by the object.
 
 # Run build tool
 
@@ -54,18 +52,6 @@ Or in watch mode (for active development)
 
 ```
 npm run build:watch # or npm run build -- -w
-```
-
-Or a beta build, (in case you want to deploy beta)
-
-```
-npm run build:staging
-```
-
-Or a production build, (in case you want to deploy production)
-
-```
-npm run build:production
 ```
 
 You will find the results in the `./build/` and `./static/build/` folders (not pushed to git)
@@ -97,43 +83,6 @@ npm start # or node build/server.js
 
 If you are not restarting the server you may have to disable caching for refresh to work. There's an option in Chrome
 dev tools to do this.
-
-# Backing up database
-
-(This is only needed for production, not for development)
-
-To backup the database, a script has been written that will automatically dump the database and upload it to the "Timestamped Ghost Dumps" folder in the [Gazelle Engineering Google Drive](https://drive.google.com/drive/u/1/folders/0B5ceCeOuBd1tVWNSX2k2RVUtOFk). To set it up, first copy the example script to it's new file. Again names are important when copying.
-
-`cp scripts/backupDatabase.example.sh scripts/backupDatabase.sh`
-
-Now type
-
-`which node`
-
-in your terminal, copy the output, and as written at the top of the backupDatabase.sh script fill it in as the nodePath variable. We do this for using Cron to regularly update it, and Cron can't access environment variables (like just writing the command node, it needs a path, and since you might be using nvm, might be using some other way of installing node, that path can be very different from computer to computer).
-Also fill in the name of the database you want to dump from in the databaseName variable.
-
-Now run
-
-`./scripts/getGoogleApiOAuthToken.sh`
-
-and follow the instructions to get and store an OAuth token on your computer. It will be stored in ~/.credentials. You should now be ready to backup the database. First check that it runs correctly by running
-
-`./scripts/backupDatabase.sh`
-
-(if you want logs uncomment the print statements in the backupDatabase.sh and scripts/helperFiles/uploadDatabaseDump.js files) and if everything works you should now be able to setup Cron to regularly update the database automatically.
-
-To setup Cron run
-
-`crontab -e`
-
-and open it in your favourite editor.
-Below all the comments you can now add in the line
-
-`0 2 * * Thu /path/to/gazelle-front-end/scripts/backupDatabase.sh`
-
-And Cron should be setup to update your database every Thursday morning at 2 AM. Remember to check it actually does this. You can also test it by temporarily setting the time fields to `* * * * *` to have it backup once a minute for temporary testing.
-And remember to change the `/path/to` to your actual path to the repository.
 
 # Isomorphism
 
