@@ -93,6 +93,20 @@ more about what isomorphism is, here's an article that might help:
 
 [What is an isomorphic application?](https://www.lullabot.com/articles/what-is-an-isomorphic-application)
 
-# Note on linters
+# Note on linters and tests
 
-Linting is included in webpack, so when building your code while developing check the linting errors to make sure you're following the recommended coding style
+Linting is included in webpack, so when building your code while developing check the linting errors to make sure you're following the recommended coding style.
+
+We also have precommit hooks setup, so every time you make a commit both the linter and all relevant unit tests will be run to check you didn't break anything in your commit. If you ever need to make a temporary commit for any reason that either breaks the linter or tests (sometimes you need to save work for for example switching a branch and your current changes may be a work in progress) just use the `--no-verify` option with `git commit`.
+
+If you ever want to run all the unit tests simply run
+
+```
+npm run test:unit
+```
+
+and for linting
+
+```
+npm run lint
+```
