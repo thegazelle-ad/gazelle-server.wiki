@@ -30,6 +30,8 @@ npm install -g forever
 nvm install 4.2
 ```
 
+> Note: Since you install `9.3.0` first, this will become the nvm default on startup (which is intended), but since you install `4.2` last that will be your active version, therefore, if you're doing all this in one go, remember to run `nvm use 9.3.0` (or `nvm use default` should be equivalent if installed correctly) before installing the main repo where this version is our officially supported one.
+
 You will also need python2 for some of the npm packages to run and it doesn't ship with Ubuntu 16.0.4, you can probably install it in many ways but [here](https://askubuntu.com/a/831075) is a simple guide which basically consists of
 
 ```
