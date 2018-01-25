@@ -180,5 +180,7 @@ In order to let CircleCI know the IP/user etc. of your servers we need to set so
 - `GAZELLE_SERVER_PRODUCTION_USER`: The user we created for the production Ubuntu server
 - `GAZELLE_SERVER_PRODUCTION_IP`: The IP for the production Ubuntu server
 
+Also remember to add the CI ssh public key to the `.ssh/authorized_keys` file on the server to allow CircleCI to access it
+
 # Done!
 Congratulations! The server should now be setup and running on the relevant domain names, and all dev support such as CI and Slack integration should be working as well! Hope you don't have any stupid bugs to hunt down, and if you do please update this document to help future server admins.
