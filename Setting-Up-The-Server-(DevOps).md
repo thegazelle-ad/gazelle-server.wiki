@@ -48,9 +48,36 @@ sudo dpkg-reconfigure tzdata
 Which will take you through an interactive guide so you can set the timezone to `Asia/Dubai` (or Abu Dhabi, but I only found Dubai)
 
 # Install the server
-You just follow [the wiki page for setting up the server](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up), and remember to do the parts only needed for production as well. Remember to install the `stable` branch for production and `master` for staging. We normally name the main server directory `server` and the ghost + database one `ghost`.
+
+## Setting up simple dev environment
+You just follow [the wiki page for setting up the server](https://github.com/thegazelle-ad/gazelle-server/wiki/Setting-Up-Dev-Environment) up until but not including the build step. Remember to install the `stable` branch for production and `master` for staging. We normally name the main server directory `server` and the ghost + database one `ghost`.
 
 > NOTE: Remember to set the config of the Ghost blog so that the port is 8003 (or to match the Caddy config whatever that is at the moment), and to do this both in `server/config/ghost.config.js` and in `ghost/config.js`
+
+## Production specific config/setup
+
+### Amazon S3
+
+In the dev setup you copied the dummy S3 config file `config/s3.config.js`, when setting up for production we also need actual credentials in that file. If you're simply migrating the server you can just copy the `s3.config.js` file from that server. If you're starting from scratch you'll need to generate a new pair of access keys which you do by going to your Amazon AWS account > My Security Credentials > Access Keys (Access Key ID and Secret Access Key) > Generate new key. And then you simply fill out the config file as is clearly outlined by the object.
+
+### Generating static http error code pages
+In order to not check in a lot of duplicate html pages we have written a short python generator that takes a template and creates specific error pages for each of the 5xx error codes. Generate these pages by simply running `python3 http-error-static-pages/5xx-static-html-generator.py` at the root of the `server` directory.
+
+### Build the source
+Now depending on whether you are setting up the staging or production server simply run
+
+```
+npm run build:staging
+```
+
+or 
+
+```
+npm run build:production
+```
+
+in the root of the `server` directory.
+
 
 # Run everything
 First remember to clone the [deployment-resources repo](https://github.com/thegazelle-ad/deployment-resources).
@@ -62,7 +89,7 @@ Now we first append
 export GAZELLE_ENV=ENVIRONMENT
 ```
 
-to the `.bashrc` file of the server. This will tell Caddy and other scripts in `deployment-resources` how to run.
+to the `.bashrc` file of the server. This will tell Caddy and other scripts in `deployment-resources` how to run. Before you follow the rest of these directions you should restart your bash session (exit and re-ssh into the server for example) in order for the changes to take effect.
 
 First we start the main server:
 
@@ -104,3 +131,38 @@ And then you can detach from the screen session (`CTRL + f, d`), to ever reattac
 
 # Update DNS
 We use Cloudflare as our DNS provider. The lead engineers should have access to the login for it. Simply go here and update the IPs so they match the correct IPs for the production/staging server.
+
+# Setup automatic database backups
+
+To backup the database, a script has been written that will automatically dump the database and upload it to the "Timestamped Ghost Dumps" folder in the [Gazelle Engineering Google Drive](https://drive.google.com/drive/u/1/folders/0B5ceCeOuBd1tVWNSX2k2RVUtOFk). To set it up, first copy the example script to it's new file. Names are important when copying.
+
+`cp scripts/backupDatabase.example.sh scripts/backupDatabase.sh`
+
+Now type
+
+`which node`
+
+in your terminal, copy the output, and as written at the top of the backupDatabase.sh script fill it in as the nodePath variable. We do this for using Cron to regularly update it, and Cron can't access environment variables and therefore not the `$PATH` variable either (and since you might be using nvm, might be using some other way of installing node, that path can be very different from computer to computer).
+Also fill in the name of the database you want to dump from in the databaseName variable.
+
+Now run
+
+`./scripts/getGoogleApiOAuthToken.sh`
+
+and follow the instructions to get and store an OAuth token on your computer. It will be stored in ~/.credentials. You should now be ready to backup the database. First check that it runs correctly by running
+
+`./scripts/backupDatabase.sh`
+
+(if you want logs uncomment the print statements in the backupDatabase.sh and scripts/helperFiles/uploadDatabaseDump.js files) and if everything works you should now be able to setup Cron to regularly update the database automatically.
+
+To setup Cron run
+
+`crontab -e`
+
+and open it in your favourite editor.
+Below all the comments you can now add in the line
+
+`0 2 * * Thu /path/to/server/scripts/backupDatabase.sh`
+
+And Cron should be setup to update your database every Thursday morning at 2 AM. Remember to check it actually does this. You can also test it by temporarily setting the time fields to `* * * * *` to have it backup once a minute for temporary testing.
+And remember to change the `/path/to/server` to your actual path to the repository.
