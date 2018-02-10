@@ -4,7 +4,7 @@ Make sure you have NodeJS and npm installed
 
 [Install nodejs and npm via nvm](https://github.com/creationix/nvm)
 
-For this, the main, repo we use node v9.3.0 and npm 5.6.0 (it's important not to use npm 5.5.x which may come as the default with node v9.3.0 as npm 5.5.x has a bug that breaks on node 9.3.0). Use any other versions at your own peril.
+> **IMPORTANT**: For this, the main, repo we use **node v9.3.0** and **npm 5.6.0** (it's important not to use npm 5.5.x which may come as the default with node v9.3.0 as npm 5.5.x has a bug that breaks on node 9.3.0). Use any other versions at your own peril.
 
 Then install dependencies locally
 
