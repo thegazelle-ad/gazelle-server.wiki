@@ -110,3 +110,9 @@ and for linting
 ```
 npm run lint
 ```
+
+# Frequently Encountered Issues
+* Pre-commit hook fails on `nom run test:unit` if the default node version is not `9.3.0`. To fix this, do:
+  ```
+  nvm alias default 9.3.0
+  ```
