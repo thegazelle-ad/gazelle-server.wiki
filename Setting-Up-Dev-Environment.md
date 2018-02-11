@@ -117,3 +117,9 @@ npm run lint
   nvm alias default 9.3.0
   ```
 * If you're unable to get the database running and receive the error "Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)", run the command `mysqld &` to start the database server
+
+* MySQL error 1045 (access denied) 
+For Ubuntu - Download and Install synaptic package manager.
+Using synaptic, remove all instances of mariadb. 
+Then, follow this guide and completely remove MySQL. https://askubuntu.com/questions/640899/how-do-i-uninstall-mysql-completely.
+Reinstall mariadb and make sure to set a different password this time when prompted. Hopefully the error does not repeat.
