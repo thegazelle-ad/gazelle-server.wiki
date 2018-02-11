@@ -118,10 +118,7 @@ npm run lint
   ```
 * If you're unable to get the database running and receive the error `Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)`, this means that the database server didn't automatically run on startup, run the command `mysqld &` to start the database server. This seems to happen often on MacOS
 
-* MySQL error 1045 (you don't know what password was set) 
-
+* MySQL error 1045 (you don't know what password was set)<br />
 For Ubuntu - Download and Install synaptic package manager.
 Using synaptic, remove all instances of mariadb. 
-Then, follow this guide and completely remove MySQL. https://askubuntu.com/questions/640899/how-do-i-uninstall-mysql-completely.
-
-Reinstall mariadb and make sure to set a different password this time when prompted. Hopefully the error does not repeat.
+Then, follow this guide and completely remove MySQL. https://askubuntu.com/questions/640899/how-do-i-uninstall-mysql-completely. Reinstall mariadb and make sure to set a different password this time when prompted. Hopefully the error does not repeat.
