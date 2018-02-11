@@ -123,4 +123,5 @@ npm run lint
 For Ubuntu - Download and Install synaptic package manager.
 Using synaptic, remove all instances of mariadb. 
 Then, follow this guide and completely remove MySQL. https://askubuntu.com/questions/640899/how-do-i-uninstall-mysql-completely.
+
 Reinstall mariadb and make sure to set a different password this time when prompted. Hopefully the error does not repeat.
