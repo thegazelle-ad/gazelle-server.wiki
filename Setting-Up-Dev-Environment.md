@@ -1,3 +1,5 @@
+If you encounter unexpected errors during setup, or later during usage, see the `Frequently Encountered Errors` section at the bottom of this page.
+
 # Install
 
 Make sure you have NodeJS and npm installed
