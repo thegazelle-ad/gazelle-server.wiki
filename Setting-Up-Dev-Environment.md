@@ -116,4 +116,4 @@ npm run lint
   ```
   nvm alias default 9.3.0
   ```
-* If you're unable to get the database running and receive the error "Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)", run the command "mysqld &" to start the database server
+* If you're unable to get the database running and receive the error "Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)", run the command `mysqld &` to start the database server
