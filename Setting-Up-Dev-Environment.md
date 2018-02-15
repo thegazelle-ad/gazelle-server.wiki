@@ -86,14 +86,37 @@ npm start # or node build/server.js
 If you are not restarting the server you may have to disable caching for refresh to work. There's an option in Chrome
 dev tools to do this.
 
-# Isomorphism
+# Convenience setup
 
-This is served isomorphically. That means the initial render is
-on the server, then the identical code is served to the client, and
-the web browser client does subsequent renders. If you want to know
-more about what isomorphism is, here's an article that might help:
+To manage your node versions it can be nice setting up some scripts, one way of doing that is using `virtualenv` and `virtualenvwrapper` that is normally used for Python development but can still be a nice tool. If you install these two packages a nice setup can be created by making two virtual environments as follows:
 
-[What is an isomorphic application?](https://www.lullabot.com/articles/what-is-an-isomorphic-application)
+```
+mkvirtualenv -a path/to/gazelle-server gazelle_server
+mkvirtualenv -a path/to/database-and-ghost-blog-server gazelle_ghost
+```
+
+Where the last argument is the names of the virtual environments.
+
+You can now setup some scripts to run when you `activate` these virtual environments. By adding the following to `~/.virtualenvs/gazelle_server/bin/postactivate`:
+
+```bash
+nvm use 9.3.0
+```
+
+and to `~/.virtualenvs/gazelle_server/bin/postactivate`:
+
+```bash
+nvm use 4.2
+npm start --production # This is just personal preference as I only ever visit this repo to start the ghost blog
+```
+
+Now when you write `workon gazelle_server` from any directory your current working directory will move to the `gazelle-server` repo and the correct node version will be started for you.
+
+When you write `workon gazelle_ghost` your current working directory will then move to the `database-and-ghost-blog-server` repo, the node version will be correctly changed and the server will start.
+
+> NOTE: `workon` also has autocomplete functionality which is a nice detail
+
+To exit any of these virtual environments at any point (though unless you're actually writing python the virtual env itself won't actually do anything, we're just using it as a nice way to write some postactivate scripts), just run `deactivate`.
 
 # Note on linters and tests
 
@@ -112,6 +135,17 @@ and for linting
 ```
 npm run lint
 ```
+
+# Fun Facts
+
+## Isomorphism
+
+This is served isomorphically. That means the initial render is
+on the server, then the identical code is served to the client, and
+the web browser client does subsequent renders. If you want to know
+more about what isomorphism is, here's an article that might help:
+
+[What is an isomorphic application?](https://www.lullabot.com/articles/what-is-an-isomorphic-application)
 
 # Frequently Encountered Issues
 * Pre-commit hook fails on `nom run test:unit` if the default node version is not `9.3.0`. To fix this, do:
