@@ -182,5 +182,9 @@ In order to let CircleCI know the IP/user etc. of your servers we need to set so
 
 Also remember to add the CI ssh public key to the `.ssh/authorized_keys` file on the server to allow CircleCI to access it
 
+# Setup Swap Space
+
+It is a good idea to setup swap space so that in case a huge load comes in (or we are deploying and therefore building source, Webpack takes up a lot of RAM!) our processes don't simply get killed. [this Digital Ocean guide](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04) details how to setup swap space. In our current setup on the production server we have bought a 2GB volume (very cheaply) so as to be nice to Digital Ocean and not setup swap space on the SSD and setup a 1.5GB swap file there. As the guide recommends we also changes the `swappiness` to 10 and the `vfs_cache_pressure` to 50.
+
 # Done!
 Congratulations! The server should now be setup and running on the relevant domain names, and all dev support such as CI and Slack integration should be working as well! Hope you don't have any stupid bugs to hunt down, and if you do please update this document to help future server admins.
