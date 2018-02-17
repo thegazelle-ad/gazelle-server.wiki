@@ -148,11 +148,7 @@ more about what isomorphism is, here's an article that might help:
 [What is an isomorphic application?](https://www.lullabot.com/articles/what-is-an-isomorphic-application)
 
 # Frequently Encountered Issues
-* Pre-commit hook fails on `nom run test:unit` if the default node version is not `9.3.0`. To fix this, do:
-  ```
-  nvm alias default 9.3.0
-  ```
-  This is a hack, and can be solved more neatly, the underlying issue is caused by https://github.com/jquery/jquery/issues/2915.
+
 * If you're unable to get the database running and receive the error `Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)`, this means that the database server didn't automatically run on startup, run the command `mysqld &` to start the database server. This seems to happen often on MacOS
 
 * MySQL error 1045 (you don't know what password was set)<br />
