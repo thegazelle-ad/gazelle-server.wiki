@@ -21,22 +21,20 @@ forever start build/server.js
 ```
 > NOTE: This will keep the server running in the background until you turn off your computer or you run `forever stopall` (or the specific id but `stopall` is easier). The reason we need forever here is that's how the production server runs it and that's the only way we can test whether restarting the server works + restarting it for various tests.
 
-You can now run the E2E tests via the `test:e2e` script, albeit with one last quirk, since we don't want to expose our password in the source and therefore to the public through Github, we expose it as a private environment variable set in the CircleCI environment, so in order to run the tests correctly you actually have to run
+You can now run the E2E tests via the `test:e2e` script
 ```
-CIRCLECI_ADMIN_PASSWORD=password npm run test:e2e
+npm run test:e2e
 ```
-
-Where the real password is of course not `password`, you can either hash your own password and change the hash in the source for dev purposes or ask the lead developers if you can have the password (which they will give at their discretion).
 
 ## Debugging
 There are a few debugging tricks that are useful to know when writing these automated browser scripts. The first one is running the tests with the `nightmare` debug flag `nightmare*`:
 ```
-CIRCLECI_ADMIN_PASSWORD=password DEBUG=nightmare* npm run test:e2e
+DEBUG=nightmare* npm run test:e2e
 ```
 
 The second one is using our own `ELECTRON_SHOW_DISPLAY` environment variable which will change the shared config all our `nightmare` instances use. This will make the browser window actually show so you can see your tests running which can be very useful to see where it is the website stops reacting as you expect:
 ```
-CIRCLECI_ADMIN_PASSWORD=password ELECTRON_SHOW_DISPLAY=1 npm run test:e2e
+ELECTRON_SHOW_DISPLAY=1 npm run test:e2e
 ```
 
 You can of course also run both of these at the same time. 
@@ -52,7 +50,7 @@ it.only('test something', () => expect(something).toBe(somethingElse))
 
 This only takes effect within a single file though so you want to be sure you're only running the file where the test you're debugging resides. In vim's command line while in the relevant test file this would look like
 ```
-:!CIRCLECI_ADMIN_PASSWORD=password npx jest %
+:!npx jest %
 ```
 
 To run it from bash you would just remove the first two characters `:!` and substitute `%` with the path to the file your relevant test is in.
