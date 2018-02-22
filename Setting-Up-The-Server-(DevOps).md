@@ -7,7 +7,7 @@ At the time of writing we are using Digital Ocean. To setup a new Droplet you ca
 Here is [a really good guide](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04) for setting up an Ubuntu 16.04 server initially (which is what we use), this is the recommended guide to follow regardless of whether the current provider is Digital Ocean or not.
 
 # Setting up git and connecting to Github
-We use a "Machine User" as [described here](https://developer.github.com/v3/guides/managing-deploy-keys/#machine-users) with the username `gazelle-deployment-bot`. The login credentials can be found on the `nerds@thegazelle.org` LastPass account (which the lead engineers have access to). The `gazelle-deployment-bot` is an outside collaborator to the `thegazelle-ad` organization with read-only access to the repos it needs to use. Remember to add it as an outside collaborator to any new repos which may be needed, but only read-only as code should never be edited from the server (see [this guide](https://help.github.com/articles/adding-outside-collaborators-to-repositories-in-your-organization/)).
+We use a Github "Machine User" as [described here](https://developer.github.com/v3/guides/managing-deploy-keys/#machine-users) with the username `gazelle-deployment-bot`. The login credentials can be found on the `nerds@thegazelle.org` LastPass account (which the lead engineers have access to). The `gazelle-deployment-bot` is an outside collaborator to the `thegazelle-ad` organization with read-only access to the repos it needs to use. Remember to add it as an outside collaborator to any new repos which may be needed, but only read-only as code should never be edited from the server (see [this guide](https://help.github.com/articles/adding-outside-collaborators-to-repositories-in-your-organization/)).
 
 First setup git
 
@@ -80,6 +80,50 @@ npm run build:production
 
 in the root of the `server` directory.
 
+# Update DNS
+We use Cloudflare as our DNS provider. The lead engineers should have access to the login for it. Simply go here and update the IPs so they match the correct IPs for the production/staging server.
+
+# Setup automatic database backups
+
+To backup the database, a script has been written that will automatically dump the database and upload it to the "Timestamped Ghost Dumps" folder in the [Gazelle Engineering Google Drive](https://drive.google.com/drive/u/1/folders/0B5ceCeOuBd1tVWNSX2k2RVUtOFk). To set it up, first copy the example script to it's new file. Names are important when copying.
+
+`cp scripts/backupDatabase.example.sh scripts/backupDatabase.sh`
+
+Now type
+
+`which node`
+
+in your terminal, copy the output, and as written at the top of the backupDatabase.sh script fill it in as the nodePath variable. We do this for using Cron to regularly update it, and Cron can't access environment variables and therefore not the `$PATH` variable either (and since you might be using nvm, might be using some other way of installing node, that path can be very different from computer to computer).
+Also fill in the name of the database you want to dump from in the databaseName variable, and the login credentials for MariaDB.
+
+Now run
+
+`./scripts/getGoogleApiOAuthToken.sh`
+
+and follow the instructions to get and store an OAuth token on your computer. It will be stored in ~/.credentials. You should now be ready to backup the database. First check that it runs correctly by running
+
+`./scripts/backupDatabase.sh`
+
+(if you want logs uncomment the print statements in the backupDatabase.sh and scripts/helperFiles/uploadDatabaseDump.js files) and if everything works you should now be able to setup Cron to regularly update the database automatically.
+
+To setup Cron run
+
+`crontab -e`
+
+and open it in your favourite editor.
+Below all the comments you can now add in the line
+
+`0 2 * * Thu /path/to/server/scripts/backupDatabase.sh`
+
+And Cron should be setup to update your database every Thursday morning at 2 AM. Remember to check it actually does this. You can also test it by temporarily setting the time fields to `* * * * *` to have it backup once a minute for temporary testing.
+And remember to change the `/path/to/server` to your actual path to the repository.
+
+# Setup slack deployment bot
+All you should have to do is clone [this repo](https://github.com/thegazelle-ad/slack-deployment-bot) into the home directory of your server. Note that some scripts in the `deployment-resources` repo depend on the slack bot to be located at `$HOME/slack-deployment-bot/`.
+
+# Setup Swap Space
+
+It is a good idea to setup swap space so that in case a huge load comes in (or we are deploying and therefore building source, Webpack takes up a lot of RAM!) our processes don't simply get killed. [this Digital Ocean guide](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04) details how to setup swap space. In our current setup on the production server we have bought a 2GB volume (very cheaply) so as to be nice to Digital Ocean and not setup swap space on the SSD and setup a 1.5GB swap file there. As the guide recommends we also changes the `swappiness` to 10 and the `vfs_cache_pressure` to 50.
 
 # Run everything
 First remember to clone the [deployment-resources repo](https://github.com/thegazelle-ad/deployment-resources).
@@ -131,47 +175,6 @@ cd ~/deployment-resources
 
 And then you can detach from the screen session (`CTRL + f, d`), to ever reattach to it (if you named it main) simply execute `screen -r main`.
 
-# Update DNS
-We use Cloudflare as our DNS provider. The lead engineers should have access to the login for it. Simply go here and update the IPs so they match the correct IPs for the production/staging server.
-
-# Setup automatic database backups
-
-To backup the database, a script has been written that will automatically dump the database and upload it to the "Timestamped Ghost Dumps" folder in the [Gazelle Engineering Google Drive](https://drive.google.com/drive/u/1/folders/0B5ceCeOuBd1tVWNSX2k2RVUtOFk). To set it up, first copy the example script to it's new file. Names are important when copying.
-
-`cp scripts/backupDatabase.example.sh scripts/backupDatabase.sh`
-
-Now type
-
-`which node`
-
-in your terminal, copy the output, and as written at the top of the backupDatabase.sh script fill it in as the nodePath variable. We do this for using Cron to regularly update it, and Cron can't access environment variables and therefore not the `$PATH` variable either (and since you might be using nvm, might be using some other way of installing node, that path can be very different from computer to computer).
-Also fill in the name of the database you want to dump from in the databaseName variable, and the login credentials for MariaDB.
-
-Now run
-
-`./scripts/getGoogleApiOAuthToken.sh`
-
-and follow the instructions to get and store an OAuth token on your computer. It will be stored in ~/.credentials. You should now be ready to backup the database. First check that it runs correctly by running
-
-`./scripts/backupDatabase.sh`
-
-(if you want logs uncomment the print statements in the backupDatabase.sh and scripts/helperFiles/uploadDatabaseDump.js files) and if everything works you should now be able to setup Cron to regularly update the database automatically.
-
-To setup Cron run
-
-`crontab -e`
-
-and open it in your favourite editor.
-Below all the comments you can now add in the line
-
-`0 2 * * Thu /path/to/server/scripts/backupDatabase.sh`
-
-And Cron should be setup to update your database every Thursday morning at 2 AM. Remember to check it actually does this. You can also test it by temporarily setting the time fields to `* * * * *` to have it backup once a minute for temporary testing.
-And remember to change the `/path/to/server` to your actual path to the repository.
-
-# Setup slack deployment bot
-All you should have to do is clone [this repo](https://github.com/thegazelle-ad/slack-deployment-bot) into the home directory of your server. Note that some scripts in the `deployment-resources` repo depend on the slack bot to be located at `$HOME/slack-deployment-bot/`.
-
 # Connect to the CI
 In order to let CircleCI know the IP/user etc. of your servers we need to set some environment variables. These are described as follows:
 
@@ -181,10 +184,6 @@ In order to let CircleCI know the IP/user etc. of your servers we need to set so
 - `GAZELLE_SERVER_PRODUCTION_IP`: The IP for the production Ubuntu server
 
 Also remember to add the CI ssh public key to the `.ssh/authorized_keys` file on the server to allow CircleCI to access it
-
-# Setup Swap Space
-
-It is a good idea to setup swap space so that in case a huge load comes in (or we are deploying and therefore building source, Webpack takes up a lot of RAM!) our processes don't simply get killed. [this Digital Ocean guide](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04) details how to setup swap space. In our current setup on the production server we have bought a 2GB volume (very cheaply) so as to be nice to Digital Ocean and not setup swap space on the SSD and setup a 1.5GB swap file there. As the guide recommends we also changes the `swappiness` to 10 and the `vfs_cache_pressure` to 50.
 
 # Done!
 Congratulations! The server should now be setup and running on the relevant domain names, and all dev support such as CI and Slack integration should be working as well! Hope you don't have any stupid bugs to hunt down, and if you do please update this document to help future server admins.
