@@ -119,7 +119,7 @@ And Cron should be setup to update your database every Thursday morning at 2 AM.
 And remember to change the `/path/to/server` to your actual path to the repository.
 
 # Setup slack deployment bot
-All you should have to do is clone [this repo](https://github.com/thegazelle-ad/slack-deployment-bot) into the home directory of your server. Note that some scripts in the `deployment-resources` repo depend on the slack bot to be located at `$HOME/slack-deployment-bot/`.
+All you should have to do is clone [this repo](https://github.com/thegazelle-ad/slack-deployment-bot) into the home directory of your server and follow the README.
 
 # Setup Swap Space
 
