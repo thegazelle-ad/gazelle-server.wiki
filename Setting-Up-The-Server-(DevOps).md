@@ -125,6 +125,10 @@ All you should have to do is clone [this repo](https://github.com/thegazelle-ad/
 
 It is a good idea to setup swap space so that in case a huge load comes in (or we are deploying and therefore building source, Webpack takes up a lot of RAM!) our processes don't simply get killed. [this Digital Ocean guide](https://www.digitalocean.com/community/tutorials/how-to-add-swap-space-on-ubuntu-16-04) details how to setup swap space. In our current setup on the production server we have bought a 2GB volume (very cheaply) so as to be nice to Digital Ocean and not setup swap space on the SSD and setup a 1.5GB swap file there. As the guide recommends we also changes the `swappiness` to 10 and the `vfs_cache_pressure` to 50.
 
+# Setup deployment resources
+
+Clone [this repo](https://github.com/thegazelle-ad/deployment-resources) to the root directory of your server and follow the instructions in the README.
+
 # Run everything
 First remember to clone the [deployment-resources repo](https://github.com/thegazelle-ad/deployment-resources).
 
