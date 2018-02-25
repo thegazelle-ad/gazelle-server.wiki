@@ -21,6 +21,23 @@ forever start build/server.js
 ```
 > NOTE: This will keep the server running in the background until you turn off your computer or you run `forever stopall` (or the specific id but `stopall` is easier). The reason we need forever here is that's how the production server runs it and that's the only way we can test whether restarting the server works + restarting it for various tests.
 
+To stop the server, run
+```
+forever stopall
+```
+or
+```
+forever stop <id>
+```
+and for restart, run
+```
+forever restart all
+```
+or
+```
+forever restart <id>
+```
+
 You can now run the E2E tests via the `test:e2e` script
 ```
 npm run test:e2e
