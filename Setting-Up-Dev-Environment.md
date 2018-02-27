@@ -1,5 +1,7 @@
 If you encounter unexpected errors during setup, or later during usage, see the `Frequently Encountered Errors` section at the bottom of this page.
 
+Also, if not obvious, all instructions in this setup guide assume that you have already cloned [this repo](https://github.com/thegazelle-ad/gazelle-server) which the wiki is located in, and that your current working directory is this repo.
+
 # Install
 
 Make sure you have NodeJS and npm installed
