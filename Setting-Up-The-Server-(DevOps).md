@@ -53,7 +53,7 @@ sudo apt install python2.7
 sudo apt install python-pip
 sudo apt install python3-pip
 sudo -H python2 -m pip install --upgrade pip
-sudo -H python3 -m pip install --upgrade pi
+sudo -H python3 -m pip install --upgrade pip
 ```
 
 # Reconfigure timezone
