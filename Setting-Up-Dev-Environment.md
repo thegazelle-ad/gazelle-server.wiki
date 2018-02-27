@@ -19,6 +19,8 @@ npm install
 # Connect to Ghost and Database
 To get Ghost and the database up and running on your server first clone [this repo](https://github.com/thegazelle-ad/database-and-ghost-blog-server) to your computer (outside the main repo) and follow the readme to get it set up.
 
+> NOTE: The README in that repo assumes you have cloned that repo and have your working directory set to be that repo. When you're done and return here we again assume you have your working directory set to this repository
+
 When this is done copy database.config.example.js and ghost.config.example.js (They are both in the config folder) to their non example counterparts, you would do this as follows in bash:
 
 ```
