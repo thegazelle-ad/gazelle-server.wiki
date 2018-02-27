@@ -82,6 +82,9 @@ In the dev setup you copied the dummy S3 config file `config/s3.config.js`, when
 In order to not check in a lot of duplicate html pages we have written a short python generator that takes a template and creates specific error pages for each of the 5xx error codes. Generate these pages by simply running `python3 http-error-static-pages/5xx-static-html-generator.py` at the root of the `server` directory.
 
 ### Build the source
+
+> NOTE: If you are setting this up on a server with a small amount of RAM you might want to setup swap space first or it might not be sufficient to build source
+
 Now depending on whether you are setting up the staging or production server simply run
 
 ```
